@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A little birthday surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Caveat:wght@500;700&family=Nunito:wght@400;700&display=swap">
+<style>
+:root{--ink:#26222b;--pink:#d6336c;--rose:#e8467f;--cream:#fff8f0;--serif:'Fraunces',Georgia,serif;--hand:'Caveat','Segoe Script',cursive;--sans:'Nunito',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{font-family:var(--sans);color:var(--ink);background:#fff8f0;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .7s ease;overflow:hidden}
+.scene.on{opacity:1;pointer-events:auto}
+h1,h2{font-family:var(--serif);font-weight:600;margin:.1em 0;line-height:1.08;font-size:clamp(34px,9vw,54px)}
+h1 em,h2 em{color:var(--pink);font-style:italic}
+.script{font-family:var(--hand);font-size:24px;color:var(--pink);margin:0}
+.sub{font-size:15px;opacity:.7;margin:8px 0 18px;max-width:300px}
+.btn{font-family:var(--sans);font-weight:700;font-size:16px;border:0;color:#fff;background:linear-gradient(#ee5b92,#c92a68);padding:15px 30px;border-radius:40px;box-shadow:0 6px 0 #9c1d4d,0 14px 24px rgba(201,42,104,.35);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9c1d4d,0 6px 12px rgba(201,42,104,.3)}
+.btn:focus-visible{outline:3px solid #333;outline-offset:3px}
+.big{font-size:130px;line-height:1;filter:drop-shadow(0 12px 14px rgba(0,0,0,.2))}
+.spark{position:absolute;font-size:18px;color:#f3a6c0;animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+/* 1 envelope */
+#s1{background:radial-gradient(circle at 50% 30%,#fff 0%,#fde9ef 100%)}
+.env{width:230px;height:160px;position:relative;margin:10px 0 28px;background:#f3dfb4;border-radius:10px;box-shadow:0 18px 30px rgba(120,80,40,.25);animation:fl 4s ease-in-out infinite;transition:transform .8s}
+.env:before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.5%,#e6cd98 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#e6cd98 50%) right/50% 100% no-repeat;border-radius:10px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:95px;background:#ecd6a2;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+.env .seal{position:absolute;left:50%;top:70px;transform:translateX(-50%);font-size:40px;z-index:2;transition:opacity .4s}
+.env.open .flap{transform:rotateX(180deg)}.env.open .seal{opacity:0}.env.open{transform:scale(1.4) translateY(40px)}
+@keyframes fl{50%{transform:translateY(-8px) rotate(-1deg)}}
+/* 2 dark room */
+#s2{background:radial-gradient(circle at 50% 20%,#2c2a63,#14123a);color:#fff;transition:opacity .7s,background 1.2s}
+#s2 .script{color:#ffd95e}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 4s infinite}
+.btn.y{color:#4a3600;background:linear-gradient(#ffe56a,#f5c518);box-shadow:0 6px 0 #b48a00,0 14px 24px rgba(245,197,24,.3)}
+.ghost{position:absolute;left:6%;bottom:6%;font-size:84px;opacity:.25;filter:blur(1px)}
+/* 3 hello */
+#s3{background:repeating-linear-gradient(90deg,#fdf3c8 0 38px,#f1ecf9 38px 76px);justify-content:flex-start;padding-top:12vh}
+#s3:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:#f7c5cf}
+.flags{position:absolute;top:0;left:0;right:0;font-size:34px;letter-spacing:4px;white-space:nowrap;overflow:hidden}
+.chip{background:#fff;border-radius:20px;padding:6px 14px;font-weight:700;font-size:13px;box-shadow:0 3px 8px rgba(0,0,0,.12);margin:12px 0 18px}
+#s3 .btn,#s3 .deco{position:relative;z-index:2}
+.deco{position:absolute;bottom:4%;left:0;right:0;display:flex;justify-content:center;gap:14px;font-size:70px;z-index:1;align-items:flex-end}
+/* 4 cake */
+#s4,#s5,#s6{background:radial-gradient(circle at 50% 70%,#fff6dc,#fff 70%,#fdeaf0)}
+.cakewrap{position:relative;width:260px;height:240px;margin:18px 0;touch-action:none;cursor:ns-resize}
+.half{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.half.l{clip-path:inset(0 50% 0 0)}.half.r{clip-path:inset(0 0 0 50%)}
+.cut .half.l{transform:translateX(-26px) rotate(-3deg)}.cut .half.r{transform:translateX(26px) rotate(3deg)}
+.cakewrap:after{content:"";position:absolute;left:50%;top:20px;bottom:30px;border-left:2px dashed #999;opacity:.6;transition:opacity .3s}
+.cut:after{opacity:0}
+.t{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 10px 10px}
+.t1{bottom:20px;width:230px;height:64px;background:#f06fa0;box-shadow:inset 0 -10px 0 #e0528a}
+.t2{bottom:80px;width:176px;height:56px;background:#f4eeff;border-bottom:8px solid #cfc2ee}
+.t3{bottom:132px;width:124px;height:46px;background:#f06fa0}
+.plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:270px;height:26px;border-radius:50%;background:#fff;box-shadow:0 6px 10px rgba(0,0,0,.15)}
+.candles{position:absolute;bottom:176px;left:50%;transform:translateX(-50%);font-size:30px;white-space:nowrap}
+.cake-small{font-size:96px}
+.row{display:flex;align-items:center;justify-content:center;gap:6px}
+.wishstar{position:absolute;font-size:30px;animation:rise 3s ease-out forwards}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-70vh) scale(.5);opacity:0}}
+/* 6 memories */
+#s7{background:linear-gradient(#fff,#fdeef4 60%,#fff5d8);justify-content:flex-start;padding-top:9vh}
+.polas{position:relative;width:100%;max-width:380px;height:300px;margin:10px 0 0}
+.pola{position:absolute;width:128px;background:#fff;padding:8px 8px 22px;box-shadow:0 8px 18px rgba(0,0,0,.2);font-family:var(--hand);font-size:17px}
+.pola div.ph{height:105px;display:grid;place-items:center;font-size:52px;border-radius:2px}
+.pola:nth-child(1){left:2%;top:40px;transform:rotate(-7deg)}.pola:nth-child(2){left:34%;top:70px;transform:rotate(3deg)}.pola:nth-child(3){right:2%;top:30px;transform:rotate(8deg)}
+.pola:nth-child(1) .ph{background:#cfe9b8}.pola:nth-child(2) .ph{background:#26255a}.pola:nth-child(3) .ph{background:#fde0b0}
+#s7 .btn{margin-top:auto;margin-bottom:6vh}
+/* 7 letter */
+#s8{background:linear-gradient(#e9dcff,#f8e8f2)}
+.paper{background:#f4ead6;width:100%;max-width:370px;max-height:70vh;overflow:auto;text-align:left;padding:22px 22px 28px;border-radius:6px;box-shadow:0 14px 30px rgba(60,40,80,.3);font-family:var(--serif);font-weight:400;font-size:15.5px;line-height:1.65}
+.paper h3{margin:0 0 10px;font-family:var(--serif);font-size:26px}.paper h3 em{color:var(--pink)}
+.paper p{margin:0 0 12px}.paper p:first-of-type:first-letter{font-size:44px;float:left;line-height:.9;padding:4px 6px 0 0;color:var(--pink)}
+.sig{font-family:var(--hand);color:var(--pink);font-size:26px;text-align:right}
+#s8 .btn{margin-top:18px}
+/* 8 final */
+#s9{background:linear-gradient(160deg,#f7b3cf,#d9b8f3 70%,#f9e1ef)}
+.btn.w{color:var(--ink);background:#fff;box-shadow:0 6px 0 #d9c9e6,0 12px 20px rgba(0,0,0,.12)}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<section class="scene on" id="s1">
+ <span class="spark" style="left:14%;top:14%">✦</span><span class="spark" style="right:12%;top:28%">✦</span><span class="spark" style="left:8%;bottom:20%">✦</span>
+ <p class="script">a little something ✦</p>
+ <h1>There’s something <em>for you</em></h1>
+ <p class="sub">A tiny birthday surprise, made just for you.</p>
+ <div class="env" id="env"><div class="flap"></div><div class="seal">💖</div></div>
+ <button class="btn" data-next="s2" data-pre="env">Open your surprise ✦</button>
+</section>
+
+<section class="scene" id="s2">
+ <div id="stars"></div><div class="ghost">🧸</div>
+ <p class="script">Shhh...</p>
+ <h1>The room is waiting for you.</h1>
+ <p class="sub">Someone left the lights off on purpose.</p>
+ <button class="btn y" id="lights">Turn on the lights ✨</button>
+</section>
+
+<section class="scene" id="s3">
+ <div class="flags">🎉🚩🚩🚩🚩🚩🚩🚩🚩🚩🚩</div>
+ <p class="script" style="margin-top:30px">Look who’s having a birthday...</p>
+ <h1>Happy Birthday, <em class="nm">Saumya</em> ✨</h1>
+ <div class="chip">🟢 <span class="dt">28 September</span></div>
+ <button class="btn" data-next="s4">There’s more 💖</button>
+ <div class="deco"><span>🎈</span><span style="font-size:96px">🧸</span><span>🎁</span></div>
+</section>
+
+<section class="scene" id="s4">
+ <p class="script">Cake time</p>
+ <h2 id="cuttitle">Make the first cut ✨</h2>
+ <p class="sub" id="cutsub">Swipe down across the cake, top to bottom.</p>
+ <div class="cakewrap" id="cake">
+  <div class="plate"></div>
+  <div class="half l"><div class="t t1"></div><div class="t t2"></div><div class="t t3"></div><div class="candles">🕯️🕯️🕯️</div></div>
+  <div class="half r"><div class="t t1"></div><div class="t t2"></div><div class="t t3"></div><div class="candles">🕯️🕯️🕯️</div></div>
+ </div>
+ <button class="btn" id="wishbtn" data-next="s5" style="visibility:hidden">Make a wish 🌙</button>
+</section>
+
+<section class="scene" id="s5">
+ <div class="row"><span class="big">🧸</span><span class="big cake-small">🎂</span></div>
+ <h2 id="wt">Close your eyes...</h2>
+ <p class="sub" id="ws">Make a little wish for the year ahead.</p>
+ <button class="btn" id="made">I made my wish ✨</button>
+</section>
+
+<section class="scene" id="s7">
+ <h2>Some moments are worth keeping forever.</h2>
+ <p class="script" style="font-size:22px">Here’s to all the laughs, chaos, late-night talks and little moments.</p>
+ <div class="polas">
+  <div class="pola"><div class="ph">🧸🐰</div>that sunny picnic</div>
+  <div class="pola"><div class="ph">🌠</div>counting stars</div>
+  <div class="pola"><div class="ph">🍪</div>the great baking</div>
+ </div>
+ <button class="btn" data-next="s8">Read your letter 💌</button>
+</section>
+
+<section class="scene" id="s8">
+ <div class="paper">
+  <p class="script" style="font-size:20px">just for you</p>
+  <h3>For you, <em class="nm">Aanya</em></h3>
+  <p>Happy birthday, you wonderful human.</p>
+  <p>I wanted to make you something that felt a little like you — warm, a bit silly, and full of tiny surprises. So here it is: a small corner of the internet that exists only because you do.</p>
+  <p>Thank you for every late-night talk, every ridiculous inside joke, every time you showed up without being asked. You make ordinary days feel like something worth remembering.</p>
+  <p>This year, I hope you get the slow mornings, the loud laughs, the good news you’ve been waiting for, and at least one perfect slice of cake.</p>
+  <p>Whatever you wished for back there — I hope it finds you soon. And if it takes a little while, I’ll be right here, cheering the loudest.</p>
+  <p>Happy birthday. Today is all yours.</p>
+  <div class="sig">Someone Special</div>
+ </div>
+ <button class="btn" data-next="s9">One last thing 👏</button>
+</section>
+
+<section class="scene" id="s9">
+ <div class="big" style="font-size:110px">🧸🎈</div>
+ <h1 style="font-size:clamp(40px,11vw,64px)">Happy Birthday, <em class="nm">Betuu</em>! 🎂</h1>
+ <p class="sub" style="opacity:.85">May this year bring you countless little reasons to smile.</p>
+ <p class="script" style="color:var(--ink)">— with love, Someone Special</p>
+ <button class="btn w" id="replay">Replay the surprise ↻</button>
+</section>
+
+<script>
+// ✏️ Yahan naam aur date badlo:
+const CONFIG={name:"Betuu",date:"17 December"};
+document.querySelectorAll('.nm').forEach(e=>e.textContent=CONFIG.name);
+document.querySelector('.dt').textContent=CONFIG.date;
+
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='s3'||id==='s9')boom()}
+// stars
+$('stars').innerHTML=Array.from({length:40},()=>`<i class="star" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s"></i>`).join('');
+// next buttons
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.pre){$(b.dataset.pre).classList.add('open');setTimeout(()=>go(b.dataset.next),1100)}else go(b.dataset.next)});
+// lights
+$('lights').onclick=()=>{$('s2').style.background='radial-gradient(circle at 50% 30%,#fff3c4,#ffd9e6)';$('s2').style.color='#26222b';setTimeout(()=>go('s3'),900)};
+// cake cut
+const cake=$('cake');let y0=null,cut=false;
+function doCut(){if(cut)return;cut=true;cake.classList.add('cut');$('cuttitle').textContent='You did it! 🎉';$('cutsub').textContent='The first slice is always the sweetest one.';$('wishbtn').style.visibility='visible';boom()}
+cake.addEventListener('pointerdown',e=>{y0=e.clientY});
+cake.addEventListener('pointermove',e=>{if(y0!==null&&e.clientY-y0>50){doCut();y0=null}});
+window.addEventListener('pointerup',()=>y0=null);
+cake.addEventListener('click',doCut);
+// wish
+$('made').onclick=function(){
+ $('wt').textContent='Your wish is on its way ✨';$('ws').textContent='Somewhere, a tiny star just said yes.';
+ this.style.opacity=.5;this.disabled=true;
+ for(let i=0;i<14;i++){const s=document.createElement('span');s.className='wishstar';s.textContent='⭐';s.style.left=Math.random()*90+'%';s.style.bottom='20%';s.style.animationDelay=Math.random()*1.2+'s';$('s5').appendChild(s)}
+ setTimeout(()=>go('s7'),3600)};
+$('replay').onclick=()=>location.reload();
+// confetti
+const cv=$('cv'),cx=cv.getContext('2d');let P=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function boom(){const c=['#ee5b92','#ffd95e','#9ad7ff','#b79cf5','#7fd9a6'];
+ for(let i=0;i<110;i++)P.push({x:cv.width/2,y:cv.height*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*13-2,r:Math.random()*6+3,c:c[i%5],a:1});
+ if(P.length===110)tick()}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a-=.008;cx.globalAlpha=Math.max(p.a,0);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r*.6)});P=P.filter(p=>p.a>0&&p.y<cv.height);if(P.length)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height)}
+</script>
+</body>
+</html>
